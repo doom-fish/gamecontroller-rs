@@ -831,8 +831,8 @@ mod tests {
 
     #[test]
     fn notification_callback_panics_are_contained() {
-        let context =
-            CallbackContext::new(Box::new(|| panic!("watcher panic")) as NotificationCallbackFn);
+        let callback: NotificationCallbackFn = Box::new(|| panic!("watcher panic"));
+        let context = CallbackContext::new(callback);
         unsafe { notification_trampoline(context.as_ptr()) };
         unsafe { notification_trampoline(core::ptr::null_mut()) };
         assert!(context.is_active());
